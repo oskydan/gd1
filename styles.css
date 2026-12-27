@@ -1306,9 +1306,9 @@ h3 {
 
 }
 
-.camp-archive-info .register-button.is-disabled,
-.camp-archive-info .register-button.is-disabled:hover,
-.camp-archive-info .register-button.is-disabled:active {
+.camp-archive-info .button.is-disabled,
+.camp-archive-info .button.is-disabled:hover,
+.camp-archive-info .button.is-disabled:active {
   background: #e7e7e7 !important;
   color: #6b6b6b !important;
   border-color: #d0d0d0 !important;
@@ -1388,7 +1388,7 @@ h3 {
   z-index: 1;
 }
 
-.camp-archive-info .register-button {
+.camp-archive-info .button {
   position: relative;
   z-index: 2;
 }
@@ -1434,7 +1434,7 @@ h3 {
   margin: 0 0 16px;
 }
 
-.camp-archive-info .register-button {
+.camp-archive-info .button {
   width: 50%;
   align-self: flex-start;
   justify-content: center;
@@ -1446,7 +1446,7 @@ h3 {
   border: 1px solid #0d0d0d;
 }
 
-.camp-archive-info .register-button:hover {
+.camp-archive-info .button:hover {
   background: #0d0d0d !important;
   color: #fff !important;
   border-color: #0d0d0d !important;
@@ -1512,7 +1512,7 @@ h3 {
     padding: 25px 22px;
   }
 
-  .camp-archive-info .register-button {
+  .camp-archive-info .button {
     width: 50%;
   }
 
@@ -1860,13 +1860,13 @@ h3 {
   display: none;
 }
 
-.camp-archive-info .register-button:not(.is-disabled) {
+.camp-archive-info .button:not(.is-disabled) {
   background: #0d0d0d !important;
   color: #fff !important;
   border-color: #0d0d0d !important;
 }
 
-.camp-archive-info .register-button:not(.is-disabled):hover {
+.camp-archive-info .button:not(.is-disabled):hover {
   background: #fff !important;
   color: #0d0d0d !important;
   border-color: #0d0d0d !important;
@@ -1884,7 +1884,7 @@ h3 {
 
 @media (max-width:700px) {
 
-  .camp-archive-info .register-button {
+  .camp-archive-info .button {
     margin-top: 0 !important;
   }
 

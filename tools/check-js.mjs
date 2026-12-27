@@ -42,6 +42,8 @@ for(const lang of ['en','uk']) {
   assert.ok(!past['#past-camps'].innerHTML.includes('camp-card-hitarea'));
   const linked=run(lang,camps=>[{...camps[0],id:'with-details',startsOn:'2025-01-01',endsOn:'2025-01-02'}, {...camps[0],id:'without-details',page:'',startsOn:'2025-01-01',endsOn:'2025-01-02'}]).nodes['#past-camps'].innerHTML;
   assert.equal([...linked.matchAll(/class="camp-card-hitarea"/g)].length,1);
+  assert.ok(linked.includes(lang==='uk'?'Кемп завершено':'Camp Completed'));
+  assert.ok(linked.includes(lang==='uk'?'Деталі кемпу':'View Camp Details'));
   assert.ok(!linked.includes('target="_blank"'));
   for(const status of ['cancelled','registrationComingSoon','registrationClosed']) {
     const html=run(lang,camps=>[{...camps[0],[status]:true}]).nodes['#home-camp-list'].innerHTML;
@@ -67,9 +69,9 @@ for (const [zone,end,instant] of [
   result.advance(instant);
   assert.equal(result.nodes['#upcoming-camps'].innerHTML,'');
   assert.equal(result.nodes['#home-camp-list'].innerHTML.includes('data-camp-id="boundary"'),false);
-  assert.ok(result.nodes['#past-camps'].innerHTML.includes(lang==='uk'?'Кемп завершено':'Camp Completed'));
+  assert.ok(result.nodes['#past-camps'].innerHTML.includes(lang==='uk'?'Деталі кемпу':'View Camp Details'));
   assert.ok(!result.nodes['#past-camps'].innerHTML.includes('target="_blank"'));
-  assert.ok(result.nodes['#past-camps'].innerHTML.includes('aria-disabled="true"'));
+  assert.ok(!result.nodes['#past-camps'].innerHTML.includes('aria-disabled="true"'));
 }
 console.log('Passed: exact camp-local midnight, summer/winter offsets and DST transitions in both languages.');
 

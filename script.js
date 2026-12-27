@@ -276,7 +276,9 @@ function renderPastCard(camp) {
       <div class="camp-archive-info">
         <p class="eyebrow dark">${safe(camp.period.toUpperCase())}</p>
         <h3>${safe(camp.title)}</h3>
-        ${registrationButton(camp)}
+        ${camp.page && !camp.cancelled
+          ? `<a class="button camp-details-button" href="${safe(camp.page)}">${ui('View Camp Details', 'Деталі кемпу')}</a>`
+          : registrationButton(camp)}
       </div>
     </article>`;
 }

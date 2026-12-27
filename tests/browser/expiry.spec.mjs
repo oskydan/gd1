@@ -19,7 +19,7 @@ async function beforeExpiry(page,camp){
 }
 for(const language of ['en','uk']){
  const suffix=language==='uk'?'-uk':'';
- const completed=language==='uk'?'Кемп завершено':'Camp Completed';
+ const details=language==='uk'?'Деталі кемпу':'View Camp Details';
  for(const camp of camps){
   test(`${language}: ${camp.id} expires on camp-local midnight`,async({page,context})=>{
    await beforeExpiry(page,camp);
@@ -37,11 +37,11 @@ for(const language of ['en','uk']){
    await page.goto('/camps'+suffix+'.html');
    await expect(page.locator('#upcoming-camps [data-camp-id="'+camp.id+'"]')).toHaveCount(0);
    const past=page.locator('#past-camps [data-camp-id="'+camp.id+'"]');await expect(past).toBeVisible();
-   await expect(past.locator('a')).toHaveCount(1);
-   await expect(past.locator('.camp-card-hitarea')).toHaveAttribute('href',camp.page.replace('.html',suffix+'.html'));await expect(past.locator('.register-button')).toHaveText(completed);
+   await expect(past.locator('a.camp-details-button')).toHaveAttribute('href',camp.page.replace('.html',suffix+'.html'));
+   await expect(past.locator('.camp-card-hitarea')).toHaveAttribute('href',camp.page.replace('.html',suffix+'.html'));await expect(past.locator('.camp-details-button')).toHaveText(details);
    await expect(page.locator('.footer-links a[href$="#'+camp.id+'"]')).toBeHidden();
    if(camps.every(c=>Date.parse(expected[c.id])<=Date.parse(expected[camp.id])))await expect(page.locator('.footer-camp-empty')).toBeVisible();
-   await past.locator('.camp-card-hitarea').click();
+   await past.locator('.camp-details-button').click();
    await expect(page).toHaveURL(new RegExp(camp.page.replace('.html',suffix+'\\.html')+'$'));
    await expect(page.locator('a.camp-detail-cta')).toHaveCount(0);
    await expect(page.locator('.camp-is-completed')).toBeVisible();
@@ -58,7 +58,7 @@ for(const language of ['en','uk']){
   await expect(page.locator('#upcoming-camps [data-camp-id="'+camp.id+'"]')).toBeVisible();
   await page.clock.runFor(1000);
   await expect(page.locator('#upcoming-camps [data-camp-id="'+camp.id+'"]')).toHaveCount(0);
-  await expect(page.locator('#past-camps [data-camp-id="'+camp.id+'"] .register-button')).toHaveText(completed);
+  await expect(page.locator('#past-camps [data-camp-id="'+camp.id+'"] .camp-details-button')).toHaveText(details);
   const total=data.camps.filter(c=>Date.parse(expected[c.id])<=Date.parse(expected[camp.id])).length;
   await expect(page.locator('#past-camps article')).toHaveCount(Math.min(limit,total));
   if(total>limit){await expect(more).toBeVisible();await more.click();await expect(page.locator('#past-camps article')).toHaveCount(Math.min(limit+12,total));}
