@@ -1465,8 +1465,10 @@ h3 {
   text-transform: uppercase;
 }
 
-.camp-archive-card.is-past .camp-archive-photo img {
-  filter: grayscale(1);
+@media (hover: hover) {
+  .camp-archive-card.is-past:hover > .camp-card-hitarea + .camp-archive-photo img {
+    filter: none;
+  }
 }
 
 .camp-empty-state {
